@@ -15,6 +15,8 @@ import type {
   VarianceOptions,
 } from './compute/index.ts';
 import { histogram, mean, median, variance } from './compute/index.ts';
+import type { CalmCastOptions } from './correctColor/calmCast.ts';
+import { calmCast } from './correctColor/calmCast.ts';
 import { correctColor } from './correctColor/index.ts';
 import type {
   DrawCircleOnImageOptions,
@@ -1085,6 +1087,17 @@ export class Image {
     referenceColors: RgbColor[],
   ): Image {
     return correctColor(this, measuredColors, referenceColors);
+  }
+
+  /**
+   * Correct the yellow cast of the white card using the four calibration
+   * patches from the tonight work order (or custom patches). Each channel is
+   * fitted with an affine mapping through the measured/reference pairs.
+   * @param options - Optional calibration patches.
+   * @returns A new image with the cast corrected.
+   */
+  public calmCast(options?: CalmCastOptions): Image {
+    return calmCast(this, options);
   }
 
   /**
